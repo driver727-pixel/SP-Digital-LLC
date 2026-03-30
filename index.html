@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SP Digital LLC — Projects</title>
+  <meta name="description" content="All SP Digital LLC projects — ideas, works in progress, and shipped apps." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ── Header ─────────────────────────────────────────────────────────── -->
+  <header>
+    <div class="hero-logo">SP Digital LLC</div>
+    <p class="hero-sub">Ideas · Apps · Everything in between</p>
+  </header>
+
+  <!-- ── Sticky nav ──────────────────────────────────────────────────────── -->
+  <nav aria-label="Jump to section">
+    <a href="#section-finished">✅ Finished</a>
+    <a href="#section-ongoing">🔧 Ongoing</a>
+    <a href="#section-idea">💡 Ideas</a>
+  </nav>
+
+  <!-- ── Main ────────────────────────────────────────────────────────────── -->
+  <main>
+
+    <!-- Finished apps -->
+    <section id="section-finished" aria-labelledby="heading-finished">
+      <div class="section-header">
+        <span class="status-dot dot-finished" aria-hidden="true"></span>
+        <h2 id="heading-finished">Finished Apps</h2>
+        <span class="section-badge badge-finished">Live</span>
+      </div>
+      <div class="grid" id="grid-finished" role="list"></div>
+    </section>
+
+    <!-- Ongoing projects -->
+    <section id="section-ongoing" aria-labelledby="heading-ongoing">
+      <div class="section-header">
+        <span class="status-dot dot-ongoing" aria-hidden="true"></span>
+        <h2 id="heading-ongoing">Ongoing Projects</h2>
+        <span class="section-badge badge-ongoing">In Progress</span>
+      </div>
+      <div class="grid" id="grid-ongoing" role="list"></div>
+    </section>
+
+    <!-- Ideas -->
+    <section id="section-idea" aria-labelledby="heading-idea">
+      <div class="section-header">
+        <span class="status-dot dot-idea" aria-hidden="true"></span>
+        <h2 id="heading-idea">Ideas</h2>
+        <span class="section-badge badge-idea">Concept</span>
+      </div>
+      <div class="grid" id="grid-idea" role="list"></div>
+    </section>
+
+  </main>
+
+  <!-- ── Footer ──────────────────────────────────────────────────────────── -->
+  <footer>
+    <p>© <span id="year"></span> SP Digital LLC · All rights reserved</p>
+    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  </footer>
+
+  <!-- ── FAB (add button) ────────────────────────────────────────────────── -->
+  <button id="fab" aria-label="Add a new project">+</button>
+
+  <!-- ── Auth modal ──────────────────────────────────────────────────────── -->
+  <div class="modal-overlay" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+    <div class="modal">
+      <button class="modal-close" data-close="auth-modal" aria-label="Close">&times;</button>
+      <h2 id="auth-title">🔐 Admin Login</h2>
+      <form id="auth-form" autocomplete="off" novalidate>
+        <div class="form-group">
+          <label for="auth-password">Password</label>
+          <input
+            type="password"
+            id="auth-password"
+            placeholder="Enter admin password"
+            required
+            autocomplete="current-password"
+          />
+        </div>
+        <p class="error-msg" id="auth-error" role="alert"></p>
+        <button type="submit" class="btn-primary">Continue →</button>
+        <button type="button" class="btn-secondary" data-close="auth-modal">Cancel</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── Add-project modal ───────────────────────────────────────────────── -->
+  <div class="modal-overlay" id="add-modal" role="dialog" aria-modal="true" aria-labelledby="add-title">
+    <div class="modal">
+      <button class="modal-close" data-close="add-modal" aria-label="Close">&times;</button>
+      <h2 id="add-title">➕ Add Project</h2>
+      <form id="add-form" autocomplete="off" novalidate>
+
+        <div class="form-group">
+          <label for="add-name">Project Name *</label>
+          <input type="text" id="add-name" placeholder="e.g. CoolApp" required maxlength="80" />
+        </div>
+
+        <div class="form-group">
+          <label for="add-tagline">Tagline</label>
+          <input type="text" id="add-tagline" placeholder="Short catchy line" maxlength="120" />
+        </div>
+
+        <div class="form-group">
+          <label for="add-desc">Description</label>
+          <textarea id="add-desc" placeholder="What does it do?" maxlength="500"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="add-url">URL (if live)</label>
+          <input type="url" id="add-url" placeholder="https://example.com" maxlength="300" />
+        </div>
+
+        <div class="form-group">
+          <label for="add-status">Status *</label>
+          <select id="add-status" required>
+            <option value="finished">✅ Finished</option>
+            <option value="ongoing">🔧 Ongoing</option>
+            <option value="idea">💡 Idea</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="add-tags">Tags (comma-separated)</label>
+          <input type="text" id="add-tags" placeholder="e.g. Web App, SaaS, Mobile" maxlength="200" />
+        </div>
+
+        <div class="form-group">
+          <label for="add-icon">Icon (emoji)</label>
+          <input type="text" id="add-icon" placeholder="🔷" maxlength="4" />
+        </div>
+
+        <button type="submit" class="btn-primary">Save Project</button>
+        <button type="button" class="btn-secondary" data-close="add-modal">Cancel</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── Scripts ─────────────────────────────────────────────────────────── -->
+  <script src="projects.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
